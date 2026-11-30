@@ -1,0 +1,57 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dươngg Coder — Frontend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Playfair+Display:ital,wght@0,800;1,600;1,700&family=Dancing+Script:wght@600;700&family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head><body>
+<div class="progress" id="progress"></div>
+<header class="top"><a class="logo" href="#hero"><b id="logoName"></b> <span class="star">✳</span> <i>the creative files</i></a>
+<nav class="pill"><a href="#dossier"><s>01</s>Hồ sơ</a><a href="#projects"><s>02</s>Dự án</a><a href="#log"><s>03</s>Hành trình</a><a href="#contact"><s>04</s>Liên hệ</a></nav>
+<div class="where mono"><span id="city"></span><span class="avail"><i></i><span id="avail"></span></span></div></header>
+<main>
+<section id="hero" class="hero"><div class="hl"><p class="mono tiny" id="role"></p><h1>HELLO,<br>I'M <em id="name"></em></h1>
+<svg class="scribble" viewBox="0 0 120 90"><path d="M20 60c-12-30 30-52 60-34 22 14 18 44-8 52-26 8-62-4-56-34" fill="none" stroke="#2B4FBF" stroke-width="4" stroke-linecap="round"/></svg>
+<p class="lead" id="bio"></p><div class="cta"><a class="pillbtn red" href="#projects">Mở kho dự án</a><a class="pillbtn" href="#projects" id="liveLink">Xem Demo trực tiếp</a></div></div>
+<div class="hr"><div class="rig" id="rig">
+<div class="lny"><span id="lnyText"></span></div>
+<div class="swv" aria-hidden="true"><i class="ring"></i><i class="hook"></i><i class="jaw"></i></div>
+<div class="hold" id="hold"><div class="card" id="idcard" role="button" tabindex="0" aria-label="Thẻ ID: kéo để đung đưa, bấm để lật">
+<div class="face front"><div class="plastic"><div class="paper"><div class="row2 mono tiny"><b>DEV ID CARD</b><span id="cardId"></span></div><span class="ph" id="avatar"></span><h3 id="cardName"></h3><p class="mono tiny" id="cardRole"></p><p class="mono tiny dim" id="cardTools"></p><span class="barc"></span></div></div></div>
+<div class="face back"><div class="plastic"><div class="paper"><span class="verso mono tiny">VERSO</span><h4>IF FOUND,<br>SAY HI.</h4><dl class="mono tiny"><dt>EMAIL</dt><dd id="cardMail"></dd><dt>PHONE</dt><dd id="cardPhone"></dd></dl><p class="mono tiny dim">CERTIFIED IN</p><ul class="chk" id="cardBack"></ul><p class="hand" id="cardNote"></p><span class="barc"></span><p class="mono tiny dim foot2" id="cardFoot"></p></div></div></div>
+</div></div></div>
+<div class="stamp" id="stamp"></div><p class="hand hint">kéo thả, rồi bấm để lật →</p></div>
+<div class="stats" id="stats"></div></section>
+
+<section id="dossier" class="dsec"><div class="sh"><h2><span class="k">THE PERSON</span><br><i>behind</i> THE WORK.</h2><p class="aside">Mở tập hồ sơ để đọc về mình — hoặc bấm các tab bên mép folder để lật nhanh từng trang.</p></div>
+<p class="hand hintr">bấm tab để lật trang →</p>
+<div class="dossier" id="dos"></div></section>
+
+<section id="projects"><div class="sh"><h2><span class="k">THE PROJECT</span><br><i>archive.</i></h2><p class="aside mono" id="pcount"></p></div>
+<div class="archive"><div class="stack" id="stack"></div><div class="pv" id="preview"></div></div>
+<div class="plist"><div class="plh mono tiny"><span id="plCount"></span><span>LƯỢT XEM</span></div><ul id="plist"></ul></div></section>
+
+<section id="desk" class="deskSec"><p class="mono tiny file">◀ FILE 004 / CREATIVE PROCESS</p><div class="sh"><h2 id="dkTitle"></h2><p class="aside" id="dkIntro"></p></div><div class="desk" id="deskBoard"></div></section>
+
+<section id="log"><div class="sh"><h2><span class="k">EVERY COMMIT</span><br><i>has a story.</i></h2></div>
+<div class="cal"><div class="calcard"><div class="calhead"><h3 id="month"></h3><div class="nav2"><button id="prev" aria-label="Tháng trước">‹</button><span class="mono" id="cnt"></span><button id="next" class="dark" aria-label="Tháng sau">›</button></div></div><div class="dow" id="dow"></div><div class="cg" id="grid"></div></div>
+<aside><p class="mono tiny">HIGHLIGHTS</p><ul id="hl"></ul><div class="chips" id="chips"></div></aside></div></section>
+
+<section id="services"><div class="sh"><h2><span class="k">CREATIVE</span><br><i>departments.</i></h2><p class="aside">Mỗi tab là một "phòng ban". Rút từng tab để xem mình làm gì, mất bao lâu và đã làm cho ai.</p></div>
+<div class="stabsrow" id="sTabs"></div><div class="folder" id="sBody"></div></section>
+
+<section id="contact" class="contact"><div class="cl"><h2 class="big">YOU'VE<br>GOT<br>AN IDEA?</h2><p class="script">Let's make it real.</p>
+<div class="perf"><span class="tack"></span>Có dự án thú vị?<br>Hãy gửi mình một lời nhắn.</div><div class="cta"><a class="pillbtn red" id="cEmail" href="#"></a><a class="pillbtn" id="cPhone" href="#"></a></div></div>
+<div class="cr"><div class="mbwrap" id="mbwrap"><div class="mcard" id="mcard"></div>
+<svg class="mb" viewBox="0 0 420 460" aria-hidden="true"><rect x="238" y="250" width="30" height="210" fill="#9ca3af"/><rect x="238" y="250" width="12" height="210" fill="#c7ccd3"/>
+<g id="flag"><rect x="318" y="60" width="16" height="130" rx="4" fill="#B3202E"/><rect x="318" y="60" width="46" height="34" rx="6" fill="#C42433"/></g>
+<path d="M92 250V160Q92 84 190 84H300Q330 84 330 120V250Z" fill="#B3202E"/><path d="M92 250V160Q92 84 190 84H215Q150 100 150 170V250Z" fill="#D63545" opacity=".7"/>
+<g id="door"><ellipse cx="92" cy="167" rx="34" ry="84" fill="#7A1019"/><ellipse cx="92" cy="167" rx="22" ry="66" fill="#5d0b13"/></g></svg>
+<button class="mbtn" id="mailbox" aria-expanded="false" aria-label="Mở hộp thư"></button>
+<div class="env"><i></i><i></i><i></i><span class="seal"></span></div></div></div></section>
+</main>
+<footer class="foot"><div class="fbig" id="fBrand"></div><p id="fNote"></p></footer>
+
+<a class="admbtn" href="admin.html" aria-label="Mở trang quản trị">✎</a>
+<dialog id="modal"><form method="dialog"><button class="pillbtn x">Đóng</button></form><div id="mBody"></div><div class="pn"><button class="pillbtn" id="mPrev">‹ Trước</button><button class="pillbtn" id="mNext">Sau ›</button></div></dialog>
+<script defer src="vendor/gsap.min.js"></script><script defer src="vendor/ScrollTrigger.min.js"></script><script defer src="vendor/lenis.min.js"></script>
+<script type="module" src="app.js"></script></body></html>
