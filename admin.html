@@ -1,0 +1,17 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin — Dươngg Coder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=JetBrains+Mono:wght@400;600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css"></head><body>
+<div class="login" id="login" hidden><form id="lf"><p class="mono tiny">dươngg ✳ content manager</p><h1>Đăng nhập</h1>
+<label class="f"><span>Email</span><input id="em" type="email" autocomplete="username" required></label>
+<label class="f"><span>Mật khẩu</span><input id="pw" type="password" autocomplete="current-password" required></label>
+<button class="b red">Đăng nhập</button><p class="msg" id="lmsg" role="alert"></p><a href="./" class="mono tiny">← Về trang chủ</a></form></div>
+<div class="app" id="app" hidden>
+<header class="bar"><a href="./" class="mono tiny">← Trang chủ</a><b>Content Manager</b><span class="st" id="st"></span><span class="sp"></span>
+<button class="b" id="bPv">Ẩn xem thử</button><button class="b" id="bExp">Xuất JSON</button><button class="b" id="bImp">Nhập JSON</button><button class="b" id="bRst">Mặc định</button>
+<button class="b red" id="bSave">Lưu lên Firebase</button><span class="mono tiny" id="who"></span><button class="b" id="bOut" hidden>Đăng xuất</button></header>
+<p class="banner" id="banner" hidden></p>
+<div class="wrap"><nav class="side" id="nav"></nav><main class="main" id="main"></main><aside class="pvp" id="pvp"><iframe id="pv" title="Xem thử trang"></iframe></aside></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="admin.js"></script></body></html>

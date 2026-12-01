@@ -1,0 +1,103 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dươngg Coder — Frontend Developer</title>
+<meta name="description" content="Dươngg Coder — Frontend Developer & UI Slicer. Dựng giao diện chuẩn từng pixel từ Figma, Adobe XD, Illustrator và Photoshop bằng HTML5, CSS3/SCSS và Vanilla JS.">
+<meta name="theme-color" content="#F4F3EE"><meta name="author" content="Dươngg Coder">
+<link rel="canonical" href="https://YOUR-DOMAIN.vercel.app/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="Dươngg Coder">
+<meta property="og:title" content="Dươngg Coder — Frontend Developer"><meta property="og:description" content="Từ file thiết kế đến DOM: HTML5, CSS3/SCSS, Vanilla JS, chuyển động mượt và giao diện chuẩn pixel.">
+<meta property="og:url" content="https://YOUR-DOMAIN.vercel.app/"><meta property="og:image" content="https://YOUR-DOMAIN.vercel.app/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dươngg Coder — Frontend Developer & UI Slicer">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Dươngg Coder — Frontend Developer"><meta name="twitter:description" content="Từ file thiết kế đến DOM: HTML5, CSS3/SCSS, Vanilla JS."><meta name="twitter:image" content="https://YOUR-DOMAIN.vercel.app/og-image.png">
+<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"Person","name":"Dươngg Coder","jobTitle":"Frontend Developer","url":"https://YOUR-DOMAIN.vercel.app/","knowsAbout":["HTML5","CSS3","SCSS","JavaScript","Figma","Adobe XD","Photoshop","Illustrator"]}</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Playfair+Display:ital,wght@0,800;1,600;1,700&family=Dancing+Script:wght@600;700&family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head><body>
+<a class="skip" href="#main">Bỏ qua, tới nội dung chính</a>
+<noscript><p style="padding:24px;font:16px/1.6 system-ui">Trang portfolio của <b>Dươngg Coder</b> cần bật JavaScript để hiển thị. Liên hệ: hello@example.com</p></noscript>
+<div class="progress" id="progress"></div>
+<header class="top"><a class="logo" href="#hero"><b id="logoName"></b> <span class="star">✳</span> <i>the creative files</i></a>
+<nav class="pill" aria-label="Điều hướng"><a href="#dossier" data-spy="dossier"><s>01</s>Hồ sơ</a><a href="#projects" data-spy="projects desk"><s>02</s>Dự án</a><a href="#log" data-spy="log services"><s>03</s>Hành trình</a><a href="#contact" data-spy="quote contact"><s>04</s>Liên hệ</a></nav>
+<div class="where mono"><span id="city"></span><span class="avail"><i></i><span id="avail"></span></span></div><button class="burger" id="burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button></header>
+<nav class="mnav" id="mnav" aria-label="Menu chính" aria-hidden="true"><div class="mnav-in"><p class="mono tiny mh">// menu — chọn một mục</p>
+<a href="#dossier" data-spy="dossier" style="--i:0"><s>01</s>Hồ sơ</a><a href="#projects" data-spy="projects" style="--i:1"><s>02</s>Dự án</a><a href="#desk" data-spy="desk" style="--i:2"><s>03</s>Quy trình</a><a href="#log" data-spy="log" style="--i:3"><s>04</s>Hành trình</a><a href="#services" data-spy="services" style="--i:4"><s>05</s>Dịch vụ</a><a href="#contact" data-spy="quote contact" style="--i:5"><s>06</s>Liên hệ</a>
+<div class="mfoot mono tiny"><span class="avail"><i></i><span id="mAvail"></span></span><a id="mMail" href="#"></a></div></div></nav>
+
+<main id="main">
+<section id="hero" class="hero"><div class="vert mono tiny" id="vert" aria-hidden="true"></div>
+<div class="hl"><p class="kick mono tiny"><i></i><span id="kicker"></span></p><h1>HELLO,<br>I'M <em id="name"></em></h1>
+<p class="sub" id="sub"></p><p class="lead" id="bio"></p>
+<div class="cta"><a class="pillbtn red" href="#projects">Mở hồ sơ dự án <span>→</span></a><a class="pillbtn" href="#projects" id="liveLink">Xem Demo trực tiếp</a></div>
+<div class="ide" id="ide"><div class="itb"><i></i><i></i><i></i><span class="mono">developer.js</span><em class="mono">UTF-8</em></div><pre class="ic" id="ic" aria-label="Đoạn mã giới thiệu"></pre></div></div>
+<div class="hr"><svg class="loops" viewBox="0 0 560 700" aria-hidden="true"><circle cx="420" cy="170" r="92" fill="none" stroke="#2B4FBF" stroke-width="18" stroke-linecap="round" stroke-dasharray="470 110" transform="rotate(-40 420 170)"/><path transform="translate(0 -135) scale(.9)" d="M110 520C30 545 30 640 120 650C200 658 235 580 175 548C120 520 70 560 105 600" fill="none" stroke="#2B4FBF" stroke-width="20" stroke-linecap="round"/></svg>
+<div class="rig" id="rig"><div class="lny"><span id="lnyText"></span></div><div class="swv" aria-hidden="true"><i class="ring"></i><i class="hook"></i><i class="jaw"></i></div>
+<div class="hold" id="hold"><div class="card" id="idcard" role="button" tabindex="0" aria-label="Thẻ ID: kéo để đung đưa, bấm để lật">
+<div class="face front"><div class="plastic"><div class="paper"><div class="ch"><h4 id="cardTitle"></h4><span class="mono tiny" id="cardId"></span></div><p class="mono tiny cst" id="cardStudio"></p><i class="rule"></i>
+<div class="cb"><dl class="cf"><dt>NAME</dt><dd id="cardName"></dd><dt>ROLE</dt><dd id="cardRole"></dd><dt>BASED</dt><dd id="cardBased"></dd><dt>EXP.</dt><dd id="cardExp"></dd></dl><span class="ph" id="avatar"></span></div>
+<p class="mono tiny cpara" id="cardPara"></p><div class="csig"><div><span class="sig" id="cardSig"></span><i class="rule"></i><small class="mono">SIGNATURE</small></div><span class="mono">ID-<b id="cardId2"></b></span><span class="mono0" id="cardMono"></span></div></div></div></div>
+<div class="face back"><div class="plastic"><div class="paper"><span class="verso mono tiny">VERSO</span><h4>IF FOUND,<br>SAY HI.</h4><dl class="mono tiny"><dt>EMAIL</dt><dd id="cardMail"></dd><dt>PHONE</dt><dd id="cardPhone"></dd></dl><p class="mono tiny dim">CERTIFIED IN</p><ul class="chk" id="cardBack"></ul><p class="hand" id="cardNote"></p><span class="barc"></span><p class="mono tiny dim foot2" id="cardFoot"></p></div></div></div>
+</div></div></div>
+<div class="stamp" id="stamp"></div><p class="hand hint1">kéo thẻ thử xem!<svg viewBox="0 0 90 40"><path d="M3 30C25 4 60 6 84 22m0 0-12-2m12 2-5 11" fill="none" stroke="#2B4FBF" stroke-width="2.5" stroke-linecap="round"/></svg></p><p class="hand hint2">chạm để lật mặt sau</p></div>
+<div class="stats" id="stats"></div><a class="scrollhint mono tiny" href="#dossier">SCROLL <i></i> MỞ HỒ SƠ</a></section>
+
+<section id="dossier" class="dsec"><div class="sh"><h2><span class="k">THE PERSON</span><br><i>behind</i> THE WORK.</h2><p class="aside">Mở tập hồ sơ để đọc về mình — hoặc bấm các tab bên mép folder để lật nhanh từng trang.</p></div>
+<p class="hand hintr">bấm tab để lật trang →</p>
+<div class="dossier" id="dos"></div></section>
+
+<section id="projects"><div class="sh"><h2><span class="k">THE PROJECT</span><br><i>archive.</i></h2><p class="aside mono" id="pcount"></p></div>
+<div class="archive"><div class="stack" id="stack"></div><div class="pv" id="preview"></div></div>
+<div class="plist"><div class="plh"><span class="mono tiny" id="plCount"></span><div class="pctl"><div class="pfil" id="pfil" role="group" aria-label="Lọc dự án theo nguồn thiết kế"></div><button type="button" class="psort mono" id="psort" aria-pressed="false">Sắp xếp: thứ tự</button></div></div><ul class="pgrid" id="plist"></ul><p class="pempty mono" id="pempty" hidden>Chưa có dự án nào trong nhóm này.</p></div></section>
+
+<section id="desk" class="deskSec"><p class="mono tiny file">◀ FILE 004 / CREATIVE PROCESS</p><div class="sh"><h2 id="dkTitle"></h2><p class="aside" id="dkIntro"></p></div><div class="deskPin" id="deskPin"><div class="desk" id="deskBoard"></div><div class="hprog" id="hprog" hidden><div class="hbar"><i></i></div><span class="mono tiny">STEP 01 / 05</span></div></div></section>
+
+<section id="log"><div class="sh"><h2><span class="k">EVERY COMMIT</span><br><i>has a story.</i></h2></div>
+<div class="cal"><div class="calcard"><div class="calhead"><h3 id="month"></h3><div class="nav2"><button id="prev" aria-label="Tháng trước">‹</button><span class="mono" id="cnt"></span><button id="next" class="dark" aria-label="Tháng sau">›</button></div></div><div class="dow" id="dow"></div><div class="cg" id="grid"></div></div>
+<aside><p class="mono tiny">HIGHLIGHTS</p><ul id="hl"></ul><div class="chips" id="chips"></div></aside></div></section>
+
+<section id="services"><div class="sh"><h2><span class="k">CREATIVE</span><br><i>departments.</i></h2><p class="aside">Mỗi tab là một "phòng ban". Rút từng tab để xem mình làm gì, mất bao lâu và đã làm cho ai.</p></div>
+<div class="stabsrow" id="sTabs"></div><div class="folder" id="sBody"></div></section>
+
+<section id="quote" class="quote"><p class="cm mono">/**</p><p class="mono tiny kick"><i></i><span id="qKick"></span></p><h2 class="qh" id="qTitle"></h2><p class="qb" id="qBody"></p><p class="qsign" id="qSign"></p><p class="cm mono"> */</p><span class="qstar">✳</span><div id="qPolas"></div></section>
+
+<section id="contact" class="contact"><div class="cl"><h2 class="big">YOU'VE<br>GOT<br>AN IDEA?</h2><p class="script">Let's make it real.</p>
+<div class="perf"><span class="tack"></span>Có dự án thú vị?<br>Hãy gửi mình một lời nhắn.</div><div class="cta"><a class="pillbtn red" id="cEmail" href="#"></a><a class="pillbtn" id="cPhone" href="#"></a></div></div>
+<div class="cr"><div class="mbwrap" id="mbwrap"><p class="hand mhint">nhấn vào hộp thư nhé!<svg viewBox="0 0 90 40"><path d="M3 8C30 0 62 8 82 30m0 0-3-12m3 12-12 0" fill="none" stroke="#2B4FBF" stroke-width="2.5" stroke-linecap="round"/></svg></p><div class="mcard" id="mcard"></div>
+<svg class="mb" viewBox="0 0 600 610" aria-hidden="true"><defs>
+<linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E04B57"/><stop offset=".35" stop-color="#B3202E"/><stop offset="1" stop-color="#6B0F1A"/></linearGradient>
+<linearGradient id="gPost" x1="0" x2="1"><stop offset="0" stop-color="#8f98a6"/><stop offset=".45" stop-color="#e8ecf2"/><stop offset="1" stop-color="#7a8392"/></linearGradient>
+<radialGradient id="gSeal" cx=".35" cy=".3"><stop offset="0" stop-color="#E5424F"/><stop offset=".6" stop-color="#A81E2A"/><stop offset="1" stop-color="#6B0F1A"/></radialGradient>
+<linearGradient id="gEnv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8EDD3"/><stop offset="1" stop-color="#DCC79F"/></linearGradient>
+<linearGradient id="gRib" x1="0" x2="1"><stop offset="0" stop-color="#8e1722"/><stop offset=".5" stop-color="#E5424F"/><stop offset="1" stop-color="#8e1722"/></linearGradient></defs>
+<ellipse cx="320" cy="598" rx="190" ry="12" fill="rgba(20,40,75,.16)"/>
+<rect x="296" y="290" width="40" height="300" fill="url(#gPost)"/><rect x="276" y="580" width="80" height="14" rx="4" fill="#8a93a2"/><rect x="284" y="262" width="64" height="50" rx="6" fill="#98a1af"/>
+<g id="flag"><rect x="448" y="146" width="12" height="118" rx="5" fill="#8e1722"/><path d="M460 146h72a10 10 0 0 1 10 10v34a10 10 0 0 1-10 10h-72z" fill="#C42433"/><path d="M460 150h72" stroke="#fff" stroke-opacity=".3" stroke-width="3"/><circle cx="454" cy="262" r="9" fill="#9aa3b2"/></g>
+<path d="M150 292V190Q150 108 240 108H400Q456 108 456 164V292Z" fill="url(#gBody)"/>
+<path d="M240 108H400Q456 108 456 164V184Q440 128 396 126H252Q196 128 168 196Q176 108 240 108Z" fill="#fff" opacity=".2"/>
+<path d="M150 292H456V268H150Z" fill="#000" opacity=".2"/><path d="M262 108V292M360 108V292" stroke="#000" stroke-opacity=".12" stroke-width="2"/>
+<g fill="#cfd5de" stroke="#7a8392" stroke-width=".8"><circle cx="262" cy="280" r="3.5"/><circle cx="310" cy="280" r="3.5"/><circle cx="360" cy="280" r="3.5"/><circle cx="410" cy="280" r="3.5"/></g>
+<ellipse cx="150" cy="200" rx="40" ry="92" fill="#35060c"/><ellipse cx="152" cy="208" rx="27" ry="72" fill="#1d0207"/>
+<g id="door"><ellipse cx="150" cy="200" rx="40" ry="92" fill="url(#gBody)" stroke="#6B0F1A" stroke-width="3"/><ellipse cx="146" cy="196" rx="26" ry="68" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3"/><circle cx="150" cy="148" r="7" fill="#cfd5de" stroke="#7a8392"/><rect x="144" y="150" width="12" height="22" rx="3" fill="#aab2c0"/></g>
+<g id="ribbon" fill="none" stroke="url(#gRib)" stroke-linecap="round" stroke-linejoin="round">
+<path pathLength="1" d="M106 524C46 486 24 450 42 422C60 394 96 402 106 432C116 402 152 394 170 422C188 450 166 486 106 524Z" stroke-width="11"/>
+<path pathLength="1" d="M106 524C90 552 70 566 46 578" stroke-width="9"/><path pathLength="1" d="M106 524C126 556 160 566 186 584" stroke-width="9"/>
+<path pathLength="1" d="M150 296C122 338 196 366 138 408" stroke-width="7"/></g>
+<g id="letters">
+<g transform="translate(206 508) rotate(-12)"><rect width="112" height="72" rx="4" fill="url(#gEnv)" stroke="#bda57a"/><path d="M0 0L56 42L112 0" fill="none" stroke="#bda57a"/></g>
+<g transform="translate(224 500) rotate(5)"><rect width="112" height="72" rx="4" fill="url(#gEnv)" stroke="#bda57a"/><path d="M0 0L56 42L112 0" fill="none" stroke="#bda57a"/></g>
+<g transform="translate(214 492) rotate(-3)"><rect width="112" height="72" rx="4" fill="url(#gEnv)" stroke="#bda57a"/><path d="M0 72L40 38M112 72L72 38M0 0L56 42L112 0" fill="none" stroke="#bda57a"/>
+<circle cx="56" cy="42" r="13" fill="url(#gSeal)" stroke="#6B0F1A" stroke-width="1.5"/><circle cx="56" cy="42" r="7" fill="none" stroke="#f3a0a8" stroke-opacity=".6" stroke-width="1.5"/></g></g></svg>
+<button class="mbtn" id="mailbox" aria-expanded="false" aria-label="Mở hộp thư"></button>
+</div></div></section>
+</main>
+<footer class="foot"><div class="ft"><div class="fbig"><span id="fBrand"></span><b class="fstar">✳</b></div><p id="fNote"></p></div>
+<p class="prompt mono">dươngg@archive:~$ <span class="typed">echo "see you soon ✳"</span><i class="caret"></i></p>
+<div class="fcols"><div><h6 class="mono tiny">LIÊN HỆ</h6><a id="fMail" href="#"></a><a id="fPhone" href="#"></a><a id="fZalo" href="#"></a></div><div><h6 class="mono tiny">MẠNG XÃ HỘI</h6><span id="fSocial"></span></div><div><h6 class="mono tiny">ĐIỀU HƯỚNG</h6><a href="#dossier">Hồ sơ</a><a href="#projects">Dự án</a><a href="#log">Hành trình</a><a href="#contact">Liên hệ</a></div></div>
+<div class="fbot mono tiny"><span id="fCopy"></span><span id="fVol"></span><span id="fCredit"></span><button type="button" class="optout mono" id="fOpt"></button></div></footer>
+
+<a class="admbtn" href="admin.html" aria-label="Mở trang quản trị">✎</a>
+<dialog id="modal" class="case"><div class="mag"><div class="mbar"><span class="mono tiny" id="mCount"></span><form method="dialog"><button class="pillbtn x" aria-label="Đóng Case Study">Đóng ✕</button></form></div>
+<div class="spread"><div class="pg left" id="gL"></div><i class="gutter"></i><div class="pg right" id="gR" data-lenis-prevent></div></div>
+<div class="mnav"><button class="pillbtn" id="mPrev">‹ Dự án trước</button><span class="mdots" id="mDots"></span><button class="pillbtn" id="mNext">Dự án sau ›</button></div></div></dialog>
+<script defer src="vendor/gsap.min.js"></script><script defer src="vendor/ScrollTrigger.min.js"></script><script defer src="vendor/lenis.min.js"></script>
+<script type="module" src="app.js"></script></body></html>
