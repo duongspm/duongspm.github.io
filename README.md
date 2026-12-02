@@ -10,17 +10,30 @@ No bundler. Files: index.html, styles.css, app.js, data.js, firebase-config.js, 
 ```
 match /portfolio/{doc} { allow read: if true; allow write: if request.auth != null && request.auth.token.email == "YOUR_EMAIL"; }
 ```
-## Project views (counter)
-Views live in a separate collection `projectViews/{projectId}` (field `views`), so visitors can bump a counter without being able to edit your content. Add to your Firestore rules:
+## Analytics (anonymous, cookie-free)
+Two layers, both free:
+1. **Vercel Web Analytics** (countries, browsers, pages, referrers): enable it once in the Vercel dashboard (Project → Analytics → Enable). The site loads `/_vercel/insights/script.js` automatically on a real host.
+2. **Built-in counters** (where visitors came from, which sections they reached, which projects they open, Live Demo / Repo clicks, contact actions): stored in Firestore and shown in **Admin → Thống kê**.
+   - `stats/{YYYY-MM-DD}` holds one document per day; `projectViews/{projectId}` holds all-time numbers per project (views, demo, repo, source, device). No IP, no cookie, no user id; "unique" is a local flag meaning "this browser was already counted today". Days roll over at midnight UTC+7.
+   - Not counted: Do Not Track / Global Privacy Control, bots (`navigator.webdriver`), the admin preview, localhost (when Firebase is configured), and any browser that opened the admin (toggle it in Thống kê) or used the footer link "Tắt theo dõi trên thiết bị này". Switch everything off with Admin → data `settings.analytics = false`.
+   - Tag your links to see the channel: `?utm_source=zalo`, `?utm_source=facebook`, `?utm_source=linkedin`, `?utm_source=cv`.
+   - A view = opening a Case Study or clicking Live Demo (repeats within 10 s ignored). Home-page "most viewed" ranking uses these same project counters.
+
+Add to your Firestore rules (replace YOUR_EMAIL). Public visitors may only increment the listed counter fields; only you can read the daily stats:
 ```
+match /stats/{day} {
+  allow read: if request.auth != null && request.auth.token.email == "YOUR_EMAIL";
+  allow create, update: if day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+    && request.resource.data.keys().hasOnly(['visits', 'uniques', 'src_direct', 'src_search', 'src_facebook', 'src_zalo', 'src_linkedin', 'src_github', 'src_x', 'src_youtube', 'src_tiktok', 'src_email', 'src_other', 'dev_desktop', 'dev_tablet', 'dev_mobile', 'lang_vi', 'lang_en', 'lang_other', 'sec_dossier', 'sec_projects', 'sec_desk', 'sec_log', 'sec_services', 'sec_quote', 'sec_contact', 'act_mailbox', 'act_copy', 'act_contact', 'act_demo', 'act_repo', 'act_case', 'act_filter']);
+}
 match /projectViews/{id} {
   allow read: if true;
-  allow create: if request.resource.data.keys().hasOnly(['views']) && request.resource.data.views == 1;
-  allow update: if request.resource.data.keys().hasOnly(['views']) && request.resource.data.views == resource.data.views + 1;
+  allow create, update: if id.matches('^[a-zA-Z0-9_-]{1,64}$')
+    && request.resource.data.keys().hasOnly(['views', 'demo', 'repo', 'src_direct', 'src_search', 'src_facebook', 'src_zalo', 'src_linkedin', 'src_github', 'src_x', 'src_youtube', 'src_tiktok', 'src_email', 'src_other', 'dev_desktop', 'dev_tablet', 'dev_mobile']);
   allow write: if request.auth != null && request.auth.token.email == "YOUR_EMAIL";
 }
 ```
-A view = opening a Case Study (including Prev/Next) or clicking Live Demo; repeats within 10s are ignored. Without Firebase, counts are kept per-browser in localStorage. The admin preview never counts. Keep each project's `id` unique and stable: it is the counter's key.
+Honest limits: anyone can still write bogus increments to these counters (it is public analytics with no server). That can inflate numbers or the "most viewed" ranking, but it cannot touch your content. For stricter control, route counting through a Vercel serverless function later.
 
 ## Vercel
 Push to GitHub, import in Vercel, framework "Other", no build command, output root. `vercel.json` handles `/admin`.

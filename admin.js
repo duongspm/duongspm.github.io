@@ -1,10 +1,11 @@
 import fallback from "./data.js";
 import cfg from "./firebase-config.js";
+import {SRC,SRC_LABEL,DEV,DEV_LABEL,LANG,LANG_LABEL,SECS,SEC_LABEL,LOCAL_KEY,dayKey} from "./analytics.js";
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clone=o=>JSON.parse(JSON.stringify(o));
 const DRAFT="portfolioDraft";
-const VW={}; let D=clone(fallback), fb=null, dirty=false, sec="profile", pvReady=false, tmr;
+const VW={}; let STD=30; let D=clone(fallback), fb=null, dirty=false, sec="profile", pvReady=false, tmr;
 const S={open:new Set()};
 
 /* ---------- path helpers ---------- */
@@ -48,7 +49,7 @@ const SECTIONS=[
   `<h2>Hồ sơ & thẻ ID</h2><p class="sub">Tên, giới thiệu, số liệu, thẻ ID và thông tin liên hệ.</p>`+
   fs("Thương hiệu",grid("profile",[T("name","Tên hiển thị"),T("brand","Tên thương hiệu (logo)"),T("role","Vai trò"),T("city","Địa điểm"),T("availability","Trạng thái nhận việc",  "text",{w:"w2"})]))+
   fs("Hero",grid("profile",[T("kicker","Dòng nhỏ trên tiêu đề","text",{w:"w2"}),T("sub","Dòng phụ dưới tên (mỗi dòng một dòng; bắt đầu bằng & để in nghiêng)","lines"),T("vertical","Chữ dọc bên trái"),T("stack","Công nghệ chính (hiện trong cửa sổ code ở hero)","lines")]))+
-  fs("Hiệu ứng",`<div class="grid">${fld("settings.boot",T("boot","Màn hình khởi động kiểu terminal khi mở trang (chỉ hiện một lần mỗi phiên)","chk"))}</div>`)+
+  fs("Hiệu ứng",`<div class="grid">${fld("settings.boot",T("boot","Màn hình khởi động kiểu terminal khi mở trang (chỉ hiện một lần mỗi phiên)","chk"))}${fld("settings.analytics",T("analytics","Bật thống kê truy cập ẩn danh (không cookie)","chk"))}</div>`)+
   fs("Giới thiệu",grid("profile",[T("bio","Tiểu sử ngắn","area",{w:"w2",r:4}),T("stamp","Tem đỏ (mỗi dòng một chữ)","lines"),T("tools","Công cụ","lines"),T("footerNote","Dòng ở chân trang","text",{w:"w2"})]))+
   fs("Số liệu",list("profile.stats",(it,p)=>grid(p,[T("n","Số"),T("l","Nhãn")]),it=>`${it.n} — ${it.l}`))+
   fs("Thẻ ID",grid("profile",[T("avatar","Ảnh đại diện","img",{w:"w2"}),T("cardTitle","Tiêu đề thẻ (2 dòng)","lines"),T("cardStudio","Dòng studio trên thẻ"),T("cardRole","Chức danh trên thẻ"),T("cardBased","Nơi ở trên thẻ"),T("cardExp","Kinh nghiệm trên thẻ"),T("cardPara","Đoạn nhỏ cuối thẻ","area",{w:"w2"}),T("cardId","Số thẻ"),T("cardNote","Ghi chú viết tay mặt sau"),T("cardBack","Danh sách ✓ mặt sau","lines",{w:"w2"})]))+
@@ -79,6 +80,10 @@ const SECTIONS=[
   fs("Trích dẫn",grid("quote",[T("kicker","Dòng nhỏ phía trên"),T("sign","Chữ ký"),T("title","Tiêu đề (2 dòng: dòng 1, dòng 2 nghiêng)","lines"),T("body","Đoạn văn","area",{w:"w2"})]))+
   fs("Polaroid (hiện tối đa 3)",list("quote.polas",(o,p)=>grid(p,[T("cap","Chú thích"),T("img","Ảnh","img")]),o=>o.cap,"+ Thêm polaroid"))+
   fs("Chân trang",grid("footer",[T("tagline","Dòng giới thiệu"),T("copy","Bản quyền"),T("vol","Dòng giữa"),T("credit","Dòng bên phải")]))},
+ {id:"stats",label:"Thống kê",go:"#hero",html:()=>
+  `<h2>Thống kê truy cập</h2><p class="sub">Người xem đến từ đâu, xem tới đâu, quan tâm dự án nào. Dữ liệu ẩn danh, không cookie, không lưu địa chỉ IP.</p>
+  <div class="srow"><div class="seg" role="group" aria-label="Khoảng thời gian">${[7,30,90].map(d=>`<button type="button" data-sd="${d}" class="${d===STD?"on":""}">${d} ngày</button>`).join("")}</div><button type="button" class="b sm" id="stRefresh">Làm mới</button>
+  <label class="chk2"><input type="checkbox" id="noTrack"${localStorage.getItem("noTrack")==="1"?" checked":""}> Không tính lượt truy cập từ trình duyệt này</label></div><div id="stBody"><p class="mono tiny">Đang tải…</p></div>`},
  {id:"seo",label:"SEO & chia sẻ",go:"#hero",html:()=>
   `<h2>SEO & chia sẻ</h2><p class="sub">Thông tin hiện trên Google và khi dán link vào Facebook, Zalo, Slack… Để trống ô nào thì dùng giá trị tự động từ hồ sơ.</p>`+
   fs("Tìm kiếm & chia sẻ",grid("seo",[T("title","Tiêu đề trang (nên dưới 60 ký tự)","text",{w:"w2"}),T("description","Mô tả (nên 120–160 ký tự)","area",{w:"w2",r:3}),T("url","Địa chỉ website chính thức (vd: https://ten-ban.vercel.app)","text",{w:"w2"}),T("image","Ảnh chia sẻ 1200×630 (để trống = og-image.png)","img",{w:"w2"})]))+
@@ -91,6 +96,7 @@ function status(){const s=$("#st");s.textContent=dirty?"● Chưa lưu":"✓ Đ�
 function render(){
   $("#nav").innerHTML=SECTIONS.map(s=>`<button data-s="${s.id}" class="${s.id===sec?"on":""}">${s.label}</button>`).join("");
   $("#main").innerHTML=SECTIONS.find(s=>s.id===sec).html();
+  if(sec==="stats") loadStats();
 }
 function pv(msg){ if(pvReady) $("#pv").contentWindow.postMessage(msg,location.origin) }
 const pushPreview=()=>pv({type:"portfolio-preview",data:D});
@@ -120,6 +126,50 @@ main.addEventListener("click",async e=>{
 });
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b) return; sec=b.dataset.s; render(); main.scrollTop=0; pv({type:"goto",id:SECTIONS.find(s=>s.id===sec).go})});
 
+/* ---------- analytics dashboard ---------- */
+const nf=n=>Number(n||0).toLocaleString("vi-VN"), pc=(a,b)=>b?Math.round(a/b*100)+"%":"–";
+const bars=(rows,total,color,rel)=>{ const mx=Math.max(1,...rows.map(r=>r[1])); return rows.length?rows.map(([l,v])=>`<div class="brow"><span>${esc(l)}</span><div class="pbar"><i style="width:${total?Math.max(2,v/(rel?mx:total)*100):0}%;${color?`background:${color}`:""}"></i></div><b>${nf(v)} <small>${pc(v,total)}</small></b></div>`).join(""):'<p class="mono tiny">Chưa có dữ liệu.</p>' };
+async function loadStats(){
+  const box=$("#stBody"); if(!box) return;
+  const start=dayKey(Date.now()-(STD-1)*864e5); let daily={}, proj={}, note="";
+  try{
+    if(fb?.auth.currentUser){
+      const q=fb.fs.query(fb.fs.collection(fb.db,"stats"),fb.fs.where(fb.fs.documentId(),">=",start));
+      (await fb.fs.getDocs(q)).forEach(d=>{daily[d.id]=d.data()}); (await fb.fs.getDocs(fb.fs.collection(fb.db,"projectViews"))).forEach(d=>{proj[d.id]=d.data()});
+    } else if(!cfg.apiKey){
+      const s=JSON.parse(localStorage.getItem(LOCAL_KEY)||"{}"); Object.entries(s.daily||{}).forEach(([k,v])=>{ if(k>=start) daily[k]=v }); proj=s.proj||{};
+      note="Chưa cấu hình Firebase: đang hiện số liệu lưu trong trình duyệt này (chỉ để xem thử). Cấu hình Firebase để gom dữ liệu của mọi người xem.";
+    } else { box.innerHTML='<p class="msg">Hãy đăng nhập để xem thống kê.</p>'; return }
+  }catch(err){ box.innerHTML=`<p class="msg">Không đọc được thống kê (${esc(err.code||err.message)}). Kiểm tra Firestore rules cho collection <code>stats</code>.</p>`; return }
+  const days=Array.from({length:STD},(_,i)=>dayKey(Date.now()-(STD-1-i)*864e5)), sum=k=>days.reduce((t,d)=>t+(daily[d]?.[k]||0),0);
+  const visits=sum("visits"), uniq=sum("uniques"), cases=sum("act_case"), demos=sum("act_demo"), talk=sum("act_contact")+sum("act_copy")+sum("act_mailbox");
+  const kpi=(l,v,s="")=>`<div class="kpi"><small>${l}</small><b>${nf(v)}</b><em>${s}</em></div>`;
+  const vis=days.map(d=>daily[d]?.visits||0), un=days.map(d=>daily[d]?.uniques||0), max=Math.max(1,...vis), W=680,H=170,pad=26,bw=(W-pad*2)/days.length;
+  const chart=`<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Lượt truy cập theo ngày">${[0,.5,1].map(f=>`<line x1="${pad}" x2="${W-pad}" y1="${H-24-(H-44)*f}" y2="${H-24-(H-44)*f}" stroke="rgba(20,40,75,.12)"/>`).join("")}
+    ${vis.map((v,i)=>{const h=(H-44)*v/max, x=pad+i*bw+bw*.12, w=Math.max(2,bw*.76); return `<rect x="${x}" y="${H-24-h}" width="${w}" height="${Math.max(h,v?2:0)}" rx="2" fill="#14284B" opacity=".88"><title>${days[i]}: ${v} lượt truy cập, ${un[i]} khách duy nhất</title></rect><rect x="${x+w*.28}" y="${H-24-(H-44)*un[i]/max}" width="${w*.44}" height="${(H-44)*un[i]/max}" rx="1" fill="#A81E2A"/>`}).join("")}
+    <text x="${pad}" y="${H-6}" font-size="10" fill="#14284B" opacity=".6">${days[0].slice(5)}</text><text x="${W-pad}" y="${H-6}" font-size="10" text-anchor="end" fill="#14284B" opacity=".6">${days[days.length-1].slice(5)}</text><text x="${pad}" y="12" font-size="10" fill="#14284B" opacity=".6">tối đa ${max}/ngày</text></svg>`;
+  const srcRows=SRC.map(s=>[SRC_LABEL[s],sum("src_"+s)]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]), srcTot=srcRows.reduce((t,r)=>t+r[1],0);
+  const devRows=DEV.map(s=>[DEV_LABEL[s],sum("dev_"+s)]).filter(r=>r[1]), devTot=devRows.reduce((t,r)=>t+r[1],0);
+  const langRows=LANG.map(s=>[LANG_LABEL[s],sum("lang_"+s)]).filter(r=>r[1]), langTot=langRows.reduce((t,r)=>t+r[1],0);
+  const secRows=SECS.map(s=>[SEC_LABEL[s],sum("sec_"+s)]);
+  const key=p=>String(p.id).replace(/[\/\s]/g,"_");
+  const prows=D.projects.map(p=>{const f=proj[key(p)]||{}, top=SRC.map(s=>[s,f["src_"+s]||0]).sort((a,b)=>b[1]-a[1])[0], dv=(f.dev_desktop||0)+(f.dev_tablet||0)+(f.dev_mobile||0);
+    return {t:p.title,v:f.views||0,d:f.demo||0,r:f.repo||0,top:top&&top[1]?SRC_LABEL[top[0]]:"–",m:pc(f.dev_mobile||0,dv)}}).sort((a,b)=>b.v-a.v);
+  const ins=[]; if(srcRows[0]) ins.push(`Nguồn nhiều nhất: <b>${esc(srcRows[0][0])}</b> (${pc(srcRows[0][1],srcTot)} lượt truy cập).`);
+  if(prows[0]?.v) ins.push(`Dự án được xem nhiều nhất: <b>${esc(prows[0].t)}</b> với ${nf(prows[0].v)} lượt xem${prows[0].d?`, ${nf(prows[0].d)} lần bấm Live Demo`:""}.`);
+  if(visits) ins.push(`${pc(sum("sec_projects"),visits)} người đã cuộn tới mục Dự án, ${pc(sum("sec_contact"),visits)} tới mục Liên hệ, và ${pc(talk,visits)} có thao tác liên hệ.`);
+  box.innerHTML=`${note?`<p class="banner">${note}</p>`:""}
+  <div class="kpis">${kpi("Lượt truy cập",visits,`${STD} ngày qua`)}${kpi("Khách duy nhất",uniq,"theo từng ngày")}${kpi("Mở case study",cases)}${kpi("Bấm Live Demo",demos,pc(demos,cases)+" so với case study")}${kpi("Thao tác liên hệ",talk,"email, sao chép, hộp thư")}</div>
+  ${ins.length?`<ul class="insights">${ins.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
+  <fieldset><legend>Lượt truy cập theo ngày <span class="lg"><i style="background:#14284B"></i>truy cập <i style="background:#A81E2A"></i>duy nhất</span></legend>${visits?chart:'<p class="mono tiny">Chưa có lượt truy cập nào trong khoảng này.</p>'}</fieldset>
+  <div class="two"><fieldset><legend>Nguồn truy cập</legend>${bars(srcRows,srcTot,"",true)}</fieldset><fieldset><legend>Thiết bị</legend>${bars(devRows,devTot,"#2B4FBF",true)}<legend class="l2">Ngôn ngữ</legend>${bars(langRows,langTot,"#10B981",true)}</fieldset></div>
+  <fieldset><legend>Cuộn tới đâu <span class="lg">số người đã xem từng mục</span></legend>${bars(secRows,visits,"#A81E2A")}</fieldset>
+  <fieldset><legend>Dự án <span class="lg">tính từ trước tới nay</span></legend><div class="tw"><table class="tbl"><thead><tr><th>Dự án</th><th>Xem</th><th>Demo</th><th>Repo</th><th>Demo/Xem</th><th>Nguồn chính</th><th>Điện thoại</th></tr></thead><tbody>${prows.map(r=>`<tr><td>${esc(r.t)}</td><td>${nf(r.v)}</td><td>${nf(r.d)}</td><td>${nf(r.r)}</td><td>${pc(r.d,r.v)}</td><td>${esc(r.top)}</td><td>${r.m}</td></tr>`).join("")}</tbody></table></div></fieldset>
+  <p class="sub">Quốc gia, trình duyệt và trang xem nhiều: xem trong <b>Vercel Analytics</b> (Dashboard → dự án → Analytics, cần bật trước). Mẹo gắn nguồn: thêm <code>?utm_source=zalo</code> (hoặc facebook, linkedin, cv…) vào link bạn đăng.</p>`;
+}
+main.addEventListener("click",e=>{ const r=e.target.closest("[data-sd]"); if(r){ STD=+r.dataset.sd; render(); return } if(e.target.closest("#stRefresh")) loadStats() });
+main.addEventListener("change",e=>{ if(e.target.id==="noTrack"){ e.target.checked?localStorage.setItem("noTrack","1"):localStorage.removeItem("noTrack"); toast(e.target.checked?"Trình duyệt này sẽ không bị tính vào thống kê.":"Trình duyệt này sẽ được tính vào thống kê.") } });
+
 /* ---------- image upload (needs storageBucket in firebase-config.js) ---------- */
 function upload(path,append){
   if(!fb?.storage||!fb.auth.currentUser) return toast("Cần đăng nhập Firebase và cấu hình storageBucket.",1);
@@ -143,6 +193,7 @@ async function loadRemote(){
   try{const s=await fb.fs.getDoc(fb.ref); if(s.exists()) D={...clone(fallback),...s.data()}}catch(err){toast("Không đọc được Firestore: "+(err.code||""),1)}
 }
 function enter(){
+  try{ if(localStorage.getItem("noTrack")===null) localStorage.setItem("noTrack","1") }catch{}
   $("#login").hidden=true; $("#app").hidden=false; render(); status();
   $("#pv").src="./?preview=1";
   let draft=null; try{draft=JSON.parse(localStorage.getItem(DRAFT)||"null")}catch{}
