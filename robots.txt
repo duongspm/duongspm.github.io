@@ -3,4 +3,8 @@ Allow: /
 Disallow: /admin
 Disallow: /admin.html
 
+<<<<<<< HEAD
 Sitemap: https://duongspm.github.io/sitemap.xml
+=======
+Sitemap: https://YOUR-DOMAIN.vercel.app/sitemap.xml
+>>>>>>> ab1d9d6f006ef808b8c88a9699fe617585460678
