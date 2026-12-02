@@ -62,7 +62,7 @@ h2{font:800 clamp(2.8rem,8vw,6.4rem)/.92 var(--gro);margin:0;letter-spacing:-.03
 /* desk */
 .deskSec{max-width:none;background:var(--kraft);background-image:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1px),radial-gradient(circle at 30% 20%,rgba(255,255,255,.3),transparent 50%);background-size:5px 5px,auto;padding-left:max(5vw,calc((100vw - 1240px)/2 + 5vw));padding-right:max(5vw,calc((100vw - 1240px)/2 + 5vw))}
 .file{margin:0 0 14px;color:var(--navy)}.deskSec h2 i{color:var(--red)}.deskSec h2 .k{opacity:1}
-.desk{position:relative;height:640px;touch-action:none;overflow:hidden}.n{position:absolute;width:230px;background:#F2EBDA;padding:24px 20px 14px;box-shadow:0 8px 16px rgba(0,0,0,.22);cursor:grab;user-select:none;transition:box-shadow .2s,scale .2s}
+.desk{position:relative;height:640px;touch-action:none;}.n{position:absolute;width:230px;background:#F2EBDA;padding:24px 20px 14px;box-shadow:0 8px 16px rgba(0,0,0,.22);cursor:grab;user-select:none;transition:box-shadow .2s,scale .2s}
 .n.drag{cursor:grabbing;scale:1.05;box-shadow:0 26px 40px rgba(0,0,0,.38)}.n .pin{position:absolute;top:-10px;left:50%;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff6b6b,var(--red) 60%);box-shadow:0 4px 5px rgba(0,0,0,.35)}
 .n big{display:block;font:800 3rem/1 var(--gro);color:var(--red)}.n h6{font:800 1.3rem var(--gro);margin:0}.n .hand{margin:0 0 6px;font-size:1.1rem}.n p{font-size:.78rem;margin:0 0 10px}.n small{font:400 .56rem var(--mono);border-top:1px dashed rgba(20,40,75,.4);display:block;padding-top:6px;letter-spacing:.08em}
 .sw{width:150px;height:90px;display:flex;background:none;box-shadow:none;padding:0}.sw i{flex:1;transform-origin:bottom;rotate:calc(var(--k)*14deg - 20deg)}.aa{width:170px;font:800 4rem var(--ser);text-align:center;color:var(--navy)}
@@ -142,6 +142,14 @@ dialog{width:min(760px,92vw);border:2px solid var(--navy);border-radius:18px;bac
 /* giant faded words behind headings */
 .ghostwrap{position:absolute;left:50%;width:100vw;margin-left:-50vw;top:18px;height:16vw;overflow:hidden;pointer-events:none;z-index:-1}
 .ghost{white-space:nowrap;font:800 15vw/1.05 var(--gro);text-transform:uppercase;letter-spacing:-.04em;color:rgba(20,40,75,.055);will-change:transform}
+.ghost {
+  /* giữ nguyên các thuộc tính hiện có */
+  display: flex;
+  width: max-content;
+}
+.ghost > span {
+  flex: none;
+}
 .deskSec .ghost{color:rgba(255,255,255,.22)}.contact .ghost{color:rgba(168,30,42,.06)}
 .pill a.on{background:var(--navy);color:#fff;border-radius:99px}.pill a.on s{color:#ff9aa3}
 /* Lenis */
