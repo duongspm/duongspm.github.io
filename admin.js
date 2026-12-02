@@ -19,7 +19,7 @@ function fld(path,s){
   if(s.t==="chk") return `<label class="f w2" style="grid-template-columns:auto 1fr;align-items:center;gap:8px"><input ${P} data-t="bool" type="checkbox" style="width:auto"${v?" checked":""}><span style="text-transform:none;font:500 .9rem 'Be Vietnam Pro'">${esc(s.l)}</span></label>`;
   let c;
   if(s.t==="area") c=`<textarea ${P} data-t="text" rows="${s.r||3}">${esc(v)}</textarea>`;
-  else if(s.t==="lines") c=`<textarea ${P} data-t="lines" rows="${s.r||3}" placeholder="Mỗi dòng một mục">${esc((v||[]).join("\n"))}</textarea>`;
+  else if(s.t==="lines") c=`<textarea ${P} data-t="lines" rows="${s.r||3}" placeholder="Mỗi dòng một mục">${esc((v||[]).join("\n"))}</textarea>${s.up&&cfg.storageBucket?`<button type="button" class="b sm" data-upl="${path}" style="justify-self:start">+ Tải ảnh lên và thêm vào danh sách</button>`:""}`;
   else if(s.t==="sel") c=`<select ${P} data-t="text" ${s.re?"data-re":""}>${s.o.map(o=>{const ov=typeof o==="string"?o:o.v,ol=typeof o==="string"?o:o.l;return `<option value="${esc(ov)}"${ov===v?" selected":""}>${esc(ol)}</option>`}).join("")}</select>`;
   else if(s.t==="num") c=`<input ${P} data-t="num" type="number" min="0" max="100" value="${esc(v)}">`;
   else c=`<input ${P} data-t="text" type="${s.t==="date"?"date":"text"}" value="${esc(v)}">`;
@@ -29,8 +29,8 @@ const grid=(base,specs)=>`<div class="grid">${specs.map(s=>fld(base?`${base}.${s
 const fs=(legend,body)=>`<fieldset><legend>${esc(legend)}</legend>${body}</fieldset>`;
 
 /* generic list with add / move / duplicate / delete */
-const MK=[[/sheets\.\d+\.rows$/,()=>["","",""]],[/\.skills$/,()=>["",80]],[/dossier\.rows$/,()=>["",""]],[/dossier\.sheets$/,()=>({tab:"Tab mới",label:"LABEL",year:"2026",title:"Tiêu đề",type:"text",body:[""]})],
- [/projects$/,()=>({id:"project-"+Date.now().toString(36),title:"Dự án mới",year:"2026",category:"WEBSITE",tagline:"",summary:"",source:"Figma",featured:false,tags:["HTML","CSS","JS"],demo:"",repo:"",metric:"",img:""})],
+const MK=[[/quote\.polas$/,()=>({cap:"",img:""})],[/\.meta$/,()=>["",""]],[/sheets\.\d+\.rows$/,()=>["","",""]],[/\.skills$/,()=>["",80]],[/dossier\.rows$/,()=>["",""]],[/dossier\.sheets$/,()=>({tab:"Tab mới",label:"LABEL",year:"2026",title:"Tiêu đề",type:"text",body:[""]})],
+ [/projects$/,()=>({id:"project-"+Date.now().toString(36),title:"Dự án mới",year:"2026",category:"WEBSITE",tagline:"",summary:"",source:"Figma",featured:false,gallery:[],tags:["HTML","CSS","JS"],demo:"",repo:"",metric:"",img:""})],
  [/workflow\.notes$/,()=>({n:"06",t:"Tiêu đề",s:"Phụ đề",b:"Nội dung",f:"TAG"})],[/milestones$/,()=>({date:new Date().toISOString().slice(0,10),title:"Mốc mới",note:"",caption:"",color:"yellow",img:""})],
  [/services$/,()=>({name:"Dịch vụ mới",color:"red",summary:"",checks:["",""],time:"",budget:""})],[/profile\.stats$/,()=>({n:"0",l:"Nhãn"})]];
 const maker=p=>MK.find(([r])=>r.test(p))?.[1];
@@ -47,21 +47,23 @@ const SECTIONS=[
  {id:"profile",label:"Hồ sơ & thẻ",go:"#hero",html:()=>
   `<h2>Hồ sơ & thẻ ID</h2><p class="sub">Tên, giới thiệu, số liệu, thẻ ID và thông tin liên hệ.</p>`+
   fs("Thương hiệu",grid("profile",[T("name","Tên hiển thị"),T("brand","Tên thương hiệu (logo)"),T("role","Vai trò"),T("city","Địa điểm"),T("availability","Trạng thái nhận việc",  "text",{w:"w2"})]))+
+  fs("Hero",grid("profile",[T("kicker","Dòng nhỏ trên tiêu đề","text",{w:"w2"}),T("sub","Dòng phụ dưới tên (mỗi dòng một dòng; bắt đầu bằng & để in nghiêng)","lines"),T("vertical","Chữ dọc bên trái"),T("stack","Công nghệ chính (hiện trong cửa sổ code ở hero)","lines")]))+
+  fs("Hiệu ứng",`<div class="grid">${fld("settings.boot",T("boot","Màn hình khởi động kiểu terminal khi mở trang (chỉ hiện một lần mỗi phiên)","chk"))}</div>`)+
   fs("Giới thiệu",grid("profile",[T("bio","Tiểu sử ngắn","area",{w:"w2",r:4}),T("stamp","Tem đỏ (mỗi dòng một chữ)","lines"),T("tools","Công cụ","lines"),T("footerNote","Dòng ở chân trang","text",{w:"w2"})]))+
   fs("Số liệu",list("profile.stats",(it,p)=>grid(p,[T("n","Số"),T("l","Nhãn")]),it=>`${it.n} — ${it.l}`))+
-  fs("Thẻ ID",grid("profile",[T("avatar","Ảnh đại diện","img",{w:"w2"}),T("cardId","Số thẻ"),T("cardNote","Ghi chú viết tay mặt sau"),T("cardBack","Danh sách ✓ mặt sau","lines",{w:"w2"})]))+
-  fs("Liên hệ",grid("profile",[T("email","Email"),T("phone","Điện thoại"),T("zalo","Zalo / link"),T("socials","Mạng xã hội (tên nút)","lines")]))},
+  fs("Thẻ ID",grid("profile",[T("avatar","Ảnh đại diện","img",{w:"w2"}),T("cardTitle","Tiêu đề thẻ (2 dòng)","lines"),T("cardStudio","Dòng studio trên thẻ"),T("cardRole","Chức danh trên thẻ"),T("cardBased","Nơi ở trên thẻ"),T("cardExp","Kinh nghiệm trên thẻ"),T("cardPara","Đoạn nhỏ cuối thẻ","area",{w:"w2"}),T("cardId","Số thẻ"),T("cardNote","Ghi chú viết tay mặt sau"),T("cardBack","Danh sách ✓ mặt sau","lines",{w:"w2"})]))+
+  fs("Liên hệ",grid("profile",[T("email","Email"),T("phone","Điện thoại"),T("zalo","Zalo / link"),T("socials","Mạng xã hội (mỗi dòng: Tên|URL)","lines")]))},
  {id:"dossier",label:"Hồ sơ folder",go:"#dossier",html:()=>
   `<h2>Hồ sơ folder</h2><p class="sub">Bìa folder đỏ và các trang bên trong (Tiểu sử, Kỹ năng, Kinh nghiệm…).</p>`+
   fs("Bìa",grid("dossier",[T("edition","Dòng edition"),T("no","Số hồ sơ"),T("title","Tiêu đề bìa (2 dòng)","lines"),T("photoCaption","Chú thích ảnh"),T("note","Ghi chú viết tay","area",{w:"w2"})])+`<p class="mono tiny">THÔNG TIN DƯỚI BÌA</p>`+list("dossier.rows",cells(["Nhãn","Giá trị"]),it=>it[0]))+
   fs("Các trang",list("dossier.sheets",(s,p)=>grid(p,[T("tab","Tên tab"),T("label","Nhãn trang"),T("year","Năm"),T("title","Tiêu đề trang"),T("type","Kiểu nội dung","sel",{o:["text","skills","timeline"],re:1})])+
-    (s.type==="text"?grid(p,[T("body","Đoạn văn (mỗi dòng một đoạn)","lines",{w:"w2",r:5})]):
+    (s.type==="text"?grid(p,[T("name","Tên lớn (tuỳ chọn)"),T("role","Dòng vai trò"),T("body","Đoạn văn (mỗi dòng một đoạn)","lines",{w:"w2",r:5}),T("tags","Nhãn cuối trang (mỗi dòng một nhãn)","lines",{w:"w2"})])+`<div class="f w2"><span>Thông tin nhỏ (nhãn và giá trị)</span>${list(p+".meta",cells(["Nhãn","Giá trị"]),it=>it[0])}</div>`:
      s.type==="skills"?`<div class="f w2"><span>Kỹ năng (tên và %)</span>${list(p+".skills",cells(["Tên","%"],["text","num"]),it=>it[0])}</div>`:
      `<div class="f w2"><span>Mốc thời gian</span>${list(p+".rows",cells(["Thời gian","Chức danh","Mô tả"]),it=>it[1])}</div>`),s=>s.tab,"+ Thêm trang"))},
  {id:"projects",label:"Dự án",go:"#projects",html:()=>
   `<h2>Dự án & Live Demo</h2><p class="sub">3 dự án nổi bật hiện ở trên cùng, danh sách đầy đủ ở dưới. Lượt xem tăng mỗi khi khách mở Case Study hoặc bấm Live Demo.</p>`+
   fs("Chọn 3 dự án nổi bật",grid("settings",[T("featuredMode","Cách chọn","sel",{w:"w2",o:[{v:"views",l:"Nhiều lượt xem nhất (tự động)"},{v:"featured",l:"Tiêu biểu: dự án tôi đánh dấu (thiếu thì bù bằng nhiều lượt xem)"}]})]))+
-  list("projects",(pr,p)=>grid(p,[T("title","Tên dự án"),T("year","Năm"),T("category","Danh mục"),T("source","Nguồn thiết kế","sel",{o:["Figma","Adobe XD","Ai","Photoshop","Khác"]}),T("tagline","Câu giới thiệu","text",{w:"w2"}),T("summary","Mô tả","area",{w:"w2"}),T("tags","Công nghệ (mỗi dòng một tag)","lines"),T("metric","Chỉ số nổi bật"),T("demo","Live Demo URL","text",{w:"w2"}),T("repo","Repo / Case study URL","text",{w:"w2"}),T("img","Ảnh thumbnail","img",{w:"w2"}),T("featured","Đánh dấu là dự án tiêu biểu","chk")]),pr=>`${pr.title} · ◉ ${VW[String(pr.id).replace(/[\/\s]/g,"_")]||0} lượt xem`,"+ Thêm dự án")},
+  list("projects",(pr,p)=>grid(p,[T("title","Tên dự án"),T("year","Năm"),T("category","Danh mục"),T("source","Nguồn thiết kế","sel",{o:["Figma","Adobe XD","Ai","Photoshop","Khác"]}),T("tagline","Câu giới thiệu","text",{w:"w2"}),T("summary","Mô tả","area",{w:"w2"}),T("tags","Công nghệ (mỗi dòng một tag)","lines"),T("metric","Chỉ số nổi bật"),T("client","Khách hàng"),T("role","Vai trò của bạn"),T("demo","Live Demo URL","text",{w:"w2"}),T("repo","Repo / Case study URL","text",{w:"w2"}),T("img","Ảnh thumbnail","img",{w:"w2"}),T("gallery","Ảnh gallery trong Case Study (mỗi dòng một URL, ảnh đầu là ảnh chính)","lines",{w:"w2",r:4,up:true}),T("featured","Đánh dấu là dự án tiêu biểu","chk")]),pr=>`${pr.title} · ◉ ${VW[String(pr.id).replace(/[\/\s]/g,"_")]||0} lượt xem`,"+ Thêm dự án")},
  {id:"workflow",label:"Quy trình",go:"#desk",html:()=>
   `<h2>Bàn làm việc & quy trình</h2><p class="sub">Các tờ giấy note kéo thả được.</p>`+
   fs("Tiêu đề",grid("workflow",[T("title","Tiêu đề (2 dòng: dòng 1, dòng 2 nghiêng)","lines"),T("intro","Giới thiệu","area")]))+
@@ -71,7 +73,16 @@ const SECTIONS=[
   list("milestones",(m,p)=>grid(p,[T("date","Ngày","date"),T("color","Màu polaroid","sel",{o:["blue","yellow"]}),T("title","Tiêu đề","text",{w:"w2"}),T("note","Ghi chú viết tay","text",{w:"w2"}),T("caption","Chú thích dưới ảnh"),T("img","Ảnh","img")]),m=>`${m.date} — ${m.title}`,"+ Thêm mốc")},
  {id:"services",label:"Dịch vụ",go:"#services",html:()=>
   `<h2>Dịch vụ (phòng ban)</h2><p class="sub">Mỗi dịch vụ là một tab folder có màu riêng.</p>`+
-  list("services",(s,p)=>grid(p,[T("name","Tên dịch vụ"),T("color","Màu tab","sel",{o:COL}),T("summary","Mô tả","area",{w:"w2"}),T("checks","Hạng mục ✓ (mỗi dòng một mục)","lines",{w:"w2"}),T("time","Thời gian"),T("budget","Ngân sách")]),s=>s.name,"+ Thêm dịch vụ")}
+  list("services",(s,p)=>grid(p,[T("name","Tên dịch vụ"),T("color","Màu tab","sel",{o:COL}),T("summary","Mô tả","area",{w:"w2"}),T("checks","Hạng mục ✓ (mỗi dòng một mục)","lines",{w:"w2"}),T("time","Thời gian"),T("budget","Ngân sách"),T("cta","Chữ liên kết cuối panel (vd: Đặt lịch trao đổi →)","text",{w:"w2"})]),s=>s.name,"+ Thêm dịch vụ")},
+ {id:"quote",label:"Trích dẫn & chân trang",go:"#quote",html:()=>
+  `<h2>Trích dẫn & chân trang</h2><p class="sub">Câu trích lớn có polaroid, và phần chân trang đỏ.</p>`+
+  fs("Trích dẫn",grid("quote",[T("kicker","Dòng nhỏ phía trên"),T("sign","Chữ ký"),T("title","Tiêu đề (2 dòng: dòng 1, dòng 2 nghiêng)","lines"),T("body","Đoạn văn","area",{w:"w2"})]))+
+  fs("Polaroid (hiện tối đa 3)",list("quote.polas",(o,p)=>grid(p,[T("cap","Chú thích"),T("img","Ảnh","img")]),o=>o.cap,"+ Thêm polaroid"))+
+  fs("Chân trang",grid("footer",[T("tagline","Dòng giới thiệu"),T("copy","Bản quyền"),T("vol","Dòng giữa"),T("credit","Dòng bên phải")]))},
+ {id:"seo",label:"SEO & chia sẻ",go:"#hero",html:()=>
+  `<h2>SEO & chia sẻ</h2><p class="sub">Thông tin hiện trên Google và khi dán link vào Facebook, Zalo, Slack… Để trống ô nào thì dùng giá trị tự động từ hồ sơ.</p>`+
+  fs("Tìm kiếm & chia sẻ",grid("seo",[T("title","Tiêu đề trang (nên dưới 60 ký tự)","text",{w:"w2"}),T("description","Mô tả (nên 120–160 ký tự)","area",{w:"w2",r:3}),T("url","Địa chỉ website chính thức (vd: https://ten-ban.vercel.app)","text",{w:"w2"}),T("image","Ảnh chia sẻ 1200×630 (để trống = og-image.png)","img",{w:"w2"})]))+
+  `<p class="sub">Lưu ý: Facebook, Zalo và một số trình đọc link không chạy JavaScript, nên họ đọc thẻ trong <code>index.html</code>. Hãy thay <code>YOUR-DOMAIN.vercel.app</code> trong index.html, robots.txt, sitemap.xml (xem README). Google thì đọc được giá trị sửa ở đây.</p>`}
 ];
 
 /* ---------- UI plumbing ---------- */
@@ -97,8 +108,9 @@ main.addEventListener("change",e=>{if(e.target.matches("[data-re]")) render()});
 main.addEventListener("toggle",e=>{const d=e.target;if(d.dataset?.op){d.open?S.open.add(d.dataset.op):S.open.delete(d.dataset.op)}},true);
 main.addEventListener("click",async e=>{
   const up=e.target.closest("[data-up]"); if(up){upload(up.dataset.up);return}
+  const upl=e.target.closest("[data-upl]"); if(upl){upload(upl.dataset.upl,true);return}
   const b=e.target.closest("[data-a]"); if(!b) return; e.preventDefault(); e.stopPropagation();
-  const a=b.dataset.a, path=b.dataset.p, i=+b.dataset.i, arr=get(D,path);
+  const a=b.dataset.a, path=b.dataset.p, i=+b.dataset.i, arr=get(D,path)||(set(D,path,[]),get(D,path));
   if(a==="add"){const mk=maker(path); arr.push(mk?mk():""); S.open.add(`${path}.${arr.length-1}`)}
   if(a==="del"){if(!confirm("Xoá mục này?")) return; arr.splice(i,1); S.open.clear()}
   if(a==="dup"){const cp=clone(arr[i]); if(cp&&cp.id) cp.id=cp.id+"-"+Date.now().toString(36); arr.splice(i+1,0,cp); S.open.clear()}
@@ -109,12 +121,12 @@ main.addEventListener("click",async e=>{
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b) return; sec=b.dataset.s; render(); main.scrollTop=0; pv({type:"goto",id:SECTIONS.find(s=>s.id===sec).go})});
 
 /* ---------- image upload (needs storageBucket in firebase-config.js) ---------- */
-function upload(path){
+function upload(path,append){
   if(!fb?.storage||!fb.auth.currentUser) return toast("Cần đăng nhập Firebase và cấu hình storageBucket.",1);
   const f=document.createElement("input"); f.type="file"; f.accept="image/*";
   f.onchange=async()=>{const file=f.files[0]; if(!file) return; if(file.size>5*1024*1024) return toast("Ảnh tối đa 5MB.",1);
     try{toast("Đang tải ảnh lên…"); const r=fb.st.ref(fb.storage,`uploads/${Date.now()}-${file.name.replace(/[^\w.-]/g,"_")}`);
-      await fb.st.uploadBytes(r,file); set(D,path,await fb.st.getDownloadURL(r)); const sc=main.scrollTop; render(); main.scrollTop=sc; changed(); toast("Đã tải ảnh lên.")}
+      await fb.st.uploadBytes(r,file); {const url=await fb.st.getDownloadURL(r); set(D,path,append?[...(get(D,path)||[]),url]:url)} const sc=main.scrollTop; render(); main.scrollTop=sc; changed(); toast("Đã tải ảnh lên.")}
     catch(err){toast("Tải ảnh thất bại: "+(err.code||err.message),1)}};
   f.click();
 }
