@@ -77,3 +77,13 @@ match /uploads/{f} { allow read: if true; allow write: if request.auth != null &
 - `404.html` is served automatically by GitHub Pages.
 - Vercel Web Analytics is not available there; use the built-in counters (Admin → Thống kê), or move to Vercel later.
 - Firestore rules and the analytics counters work the same on GitHub Pages.
+
+## Fonts (Vietnamese)
+All fonts are self-hosted in `fonts/` (no Google Fonts request): Bricolage Grotesque (headings), Be Vietnam Pro (body), Playfair Display (italic accents), Dancing Script (signatures), Patrick Hand (handwritten notes), JetBrains Mono (code and labels). Each is shipped with the `latin`, `latin-ext` and `vietnamese` subsets, so every Vietnamese letter (Ấ, Ệ, Ổ, Ữ, Ặ …) comes from the same font as the rest of the word.
+- Caveat was replaced by **Patrick Hand** because Caveat has no Vietnamese letters (90 of the 134 were missing and fell back to another font mid-word).
+- To change a font: edit `fonts/fonts.css` and the variables `--gro`, `--ser`, `--hw`, `--dan`, `--mono` at the top of `styles.css`. Check coverage first: the font must contain the Vietnamese subset.
+- Fonts are under the SIL Open Font License.
+
+## Scroll behaviour notes
+- The dossier is not pinned: it opens when it scrolls into view and closes when you scroll back above it. Tabs turn the pages one by one (several tabs away = several pages).
+- The process board slides sideways (pinned) only on wide, tall screens with a mouse; on phones and tablets it is a normal vertical layout, touch scrolls the page, and the notes are dragged with a mouse/pen only.

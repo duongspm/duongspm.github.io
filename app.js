@@ -84,20 +84,20 @@ const setTabs=()=>$$(".stab").forEach((b,k)=>b.classList.toggle("on",S.open&&k==
 function dossier(){
   const d=D.dossier, el=$("#dos"); S.tab=Math.min(S.tab,d.sheets.length-1); el.className="dossier"+(S.open?" open":"");
   el.innerHTML=`<div class="book"><div class="lp"><div class="polaroid"><i class="clipper"></i><div class="im">${portrait}</div><em>${esc(d.photoCaption)}</em></div><p class="hand note">${esc(d.note)}</p></div>
-  <div class="rp">${sheet(S.tab)}<div class="cover"><div class="mono"><span>${esc(d.edition)}</span><span>${esc(d.no)}</span></div><h4>${d.title.map(esc).join("<br>")}</h4><div class="meta">${d.rows.map(r=>`<p>${esc(r[0])}: ${esc(r[1])}</p>`).join("")}</div></div></div>
+  <div class="rp">${sheet(S.tab)}<div class="cover"><div class="cvf"><div class="mono"><span>${esc(d.edition)}</span><span>${esc(d.no)}</span></div><h4>${d.title.map(esc).join("<br>")}</h4><div class="meta">${d.rows.map(r=>`<p>${esc(r[0])}: ${esc(r[1])}</p>`).join("")}</div></div><div class="cvb"></div></div></div>
   <div class="stabs">${d.sheets.map((s,i)=>`<button class="stab${S.open&&i===S.tab?" on":""}" data-t="${i}">${esc(s.tab.toUpperCase())}</button>`).join("")}</div></div>
   <button class="pillbtn closebtn" id="closeD">Đóng hồ sơ</button>`;
   barsIn(el);
 }
 function openBook(i){
   const el=$("#dos"); if(!$(".rp",el)) return;
-  if(S.open){ flipTo(i); return }
+  if(S.open){ goTab(i); return }
   if(i!==S.tab){ S.tab=i; const t=document.createElement("div"); t.innerHTML=sheet(i); $(".sheet",el).replaceWith(t.firstElementChild) }
   S.open=true; el.classList.add("open"); setTabs(); barsIn(el);
 }
 function closeBook(){ S.open=false; $("#dos").classList.remove("open"); setTabs() }
-/* scroll-driven sequence (desktop): closed -> bio -> skills -> experience */
-const dossierStep=i=>{ if(i<0){ if(S.open) closeBook() } else openBook(i) };
+/* scrolling the folder into view opens it once; scrolling back above it closes it (no pinning) */
+const dossierStep=i=>{ if(i<0){ if(S.open) closeBook() } else if(!S.open) openBook(i) };
 hooks.dossierStep=dossierStep;
 
 /* ---------- Projects: top 3 + full list + view counter ---------- */
@@ -165,29 +165,36 @@ function caseStudy(i,dir=0){
   if(dir){ anim($("#gR"),dir>0?"tn":"tp"); anim($("#gL"),dir>0?"gf":"gf"); }
   if(!$("#modal").open){ stopScroll(); $("#modal").showModal() }
 }
-function flipTo(i){
-  const rp=$(".dossier .rp"); if(!rp||i===S.tab) return;
-  $$(".turn,.cast",rp).forEach(t=>t._done?t._done():t.remove());
+/* ---------- dossier page turning ---------- */
+let flipQ=[], flipping=false, flipTarget=0;
+function goTab(i){                       /* several tabs away = turn the pages one by one, quickly */
+  if(!flipping&&i===S.tab) return;
+  const from=flipping?flipTarget:S.tab; flipTarget=i; flipQ=[]; const dir=i>from?1:-1;
+  for(let k=from+dir;k!==i+dir;k+=dir) flipQ.push(k);
+  if(!flipping) nextFlip();
+}
+function nextFlip(){ const k=flipQ.shift(); if(k==null){ flipping=false; return } flipping=true; flipTo(k,flipQ.length?.8:1.2,nextFlip) }
+function flipTo(i,dur=1.2,cb){
+  const rp=$(".dossier .rp"); if(!rp||i===S.tab){ cb&&cb(); return }
   const old=$(".sheet",rp), dir=i>S.tab?1:-1, tmp=document.createElement("div"); tmp.innerHTML=sheet(i); const nu=tmp.firstElementChild;
+  const vert=matchMedia("(max-width:900px)").matches;           /* stacked layout: the page lifts over its top edge, like a notepad */
   S.tab=i; setTabs();
   const turn=document.createElement("div"), front=document.createElement("div"), back=document.createElement("div"), cast=document.createElement("i");
-  turn.className="turn "+(dir>0?"fwd":"back"); front.className="tf"; back.className="tb"; cast.className="cast";
+  turn.className="turn "+(dir>0?"fwd":"back")+(vert?" v":""); front.className="tf"; back.className="tb"; cast.className="cast"+(vert?" v":"");
   front.append((dir>0?old:nu).cloneNode(true)); turn.append(front,back); rp.append(cast,turn); barsIn(front);
   if(dir>0){ old.replaceWith(nu); barsIn(nu) }
-  const done=()=>{ if(!turn.isConnected) return; if(dir<0){ old.replaceWith(nu); barsIn(nu) } turn.remove(); cast.remove(); turn._done=null };
-  turn._done=done;
+  let finished=false;
+  const done=()=>{ if(finished) return; finished=true; if(dir<0){ old.replaceWith(nu); barsIn(nu) } turn.remove(); cast.remove(); cb&&cb() };
   if(reduce){ done(); return }
   if(window.gsap){
-    turn.dataset.js="1"; const faces=[front,back], from=dir>0?0:-180, to=dir>0?-180:0, D1=1.25;
+    turn.dataset.js="1"; const faces=[front,back], R=vert?"rotateX":"rotateY", from=dir>0?0:(vert?180:-180), to=dir>0?(vert?180:-180):0, sk=vert?"skewX":"skewY";
     gsap.timeline({onComplete:done})
-      .fromTo(turn,{rotateY:from},{rotateY:to,duration:D1,ease:"power3.inOut"},0)
-      .fromTo(turn,{skewY:0},{skewY:dir>0?-3.2:3.2,duration:D1/2,ease:"sine.inOut",yoyo:true,repeat:1},0)
-      .fromTo(turn,{"--sh":0},{"--sh":.85,duration:D1/2,ease:"sine.inOut",yoyo:true,repeat:1},0)
-      .fromTo(cast,{opacity:0},{opacity:1,duration:D1/2,ease:"sine.out",yoyo:true,repeat:1},0)
-      .fromTo(faces,{opacity:dir>0?1:0},{opacity:dir>0?0:1,duration:.22,ease:"none"},dir>0?D1-.22:0);
-  } else {
-    turn.addEventListener("animationend",e=>{ if(e.target===turn) done() }); setTimeout(done,1300);
-  }
+      .fromTo(turn,{[R]:from},{[R]:to,duration:dur,ease:"power3.inOut"},0)
+      .fromTo(turn,{[sk]:0},{[sk]:(dir>0?-1:1)*(vert?2.4:3),duration:dur/2,ease:"sine.inOut",yoyo:true,repeat:1},0)
+      .fromTo(turn,{"--sh":0},{"--sh":.85,duration:dur/2,ease:"sine.inOut",yoyo:true,repeat:1},0)
+      .fromTo(cast,{opacity:0},{opacity:1,duration:dur/2,ease:"sine.out",yoyo:true,repeat:1},0)
+      .fromTo(faces,{opacity:dir>0?1:0},{opacity:dir>0?0:1,duration:dur*.3,ease:"none"},dir>0?dur*.7:0);
+  } else { turn.addEventListener("animationend",e=>{ if(e.target===turn) done() }); setTimeout(done,1300) }
 }
 const HZMQ="(min-width:1000px) and (min-height:680px) and (prefers-reduced-motion: no-preference)";
 function desk(){
@@ -300,7 +307,7 @@ card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDe
 addEventListener("scroll",()=>{const h=document.documentElement; $("#progress").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
 /* draggable notes */
 const board=$("#deskBoard"); let cur,ox,oy,z=5;
-board.addEventListener("pointerdown",e=>{cur=e.target.closest(".n"); if(!cur) return; const r=cur.getBoundingClientRect(); ox=e.clientX-r.left; oy=e.clientY-r.top; cur.classList.add("drag"); cur.style.zIndex=++z; cur.setPointerCapture(e.pointerId)});
+board.addEventListener("pointerdown",e=>{ if(e.pointerType==="touch") return; cur=e.target.closest(".n"); if(!cur) return; const r=cur.getBoundingClientRect(); ox=e.clientX-r.left; oy=e.clientY-r.top; cur.classList.add("drag"); cur.style.zIndex=++z; cur.setPointerCapture(e.pointerId)});
 board.addEventListener("pointermove",e=>{if(!cur) return; const r=($("#deskTrack")||board).getBoundingClientRect();
   cur.style.left=Math.max(0,Math.min(r.width-cur.offsetWidth,e.clientX-r.left-ox))+"px"; cur.style.top=Math.max(0,Math.min(r.height-cur.offsetHeight,e.clientY-r.top-oy))+"px"});
 const drop=()=>{cur?.classList.remove("drag");cur=null}; board.addEventListener("pointerup",drop); board.addEventListener("pointercancel",drop);

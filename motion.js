@@ -17,13 +17,10 @@ export const hooks={dossierStep:null};
 const pad=n=>String(n).padStart(2,"0");
 let dosST=null, deskTw=null;
 
-/* dossier: pin the folder and let scrolling drive it (closed -> bio -> skills -> experience) */
+/* dossier: opens when it scrolls into view, closes when you scroll back above it (not pinned) */
 function buildDossier(){
   dosST?.kill(); dosST=null; if(!live||!hooks.dossierStep) return;
-  if(!matchMedia("(min-width:1000px) and (min-height:680px)").matches) return;
-  let last=-2;
-  dosST=window.ScrollTrigger.create({trigger:"#dos",start:"center center",end:()=>"+="+Math.round(innerHeight*2.4),pin:true,anticipatePin:1,invalidateOnRefresh:true,
-    onUpdate:self=>{ const p=self.progress, i=p<.07?-1:p<.36?0:p<.68?1:2; if(i!==last){ last=i; hooks.dossierStep(i) } }});
+  dosST=window.ScrollTrigger.create({trigger:"#dos",start:"top 62%",onEnter:()=>hooks.dossierStep(0),onLeaveBack:()=>hooks.dossierStep(-1)});
 }
 /* desk: pin the board and slide the track sideways; the process steps pass by in order */
 function buildDesk(){
@@ -106,6 +103,8 @@ export function initMotion({smooth=true,animate=true}={}){
   /* parallax: elements drift at different speeds through their section (uses the 'translate' property, so it never fights other tweens) */
   const PX=[["#hero h1",46],[".hero .loops",-80],[".pv .polaroid",34],[".pv .nc",-34],[".qp0",-80],[".qp1",-150],[".qp2",-40],[".qstar",-110],["#mbwrap",-50],[".foot .fbig",-60],[".calcard",28],[".fv .polaroid:nth-child(1)",-30],[".fv .polaroid:nth-child(2)",40],[".lp .polaroid",-22]], k=innerWidth<700?.5:1;
   PX.forEach(([sel,amp])=>$$(sel).forEach(el=>{ el.classList.add("px"); gsap.fromTo(el,{"--py":`${-amp*k}px`},{"--py":`${amp*k}px`,ease:"none",scrollTrigger:{trigger:el.closest("section")||el,start:"top bottom",end:"bottom top",scrub:true}}) }));
+  /* the folder rises, straightens and grows as it scrolls into view (scrubbed, never fixed) */
+  gsap.fromTo("#dos",{"--bk":"90px","--bs":.93},{"--bk":"0px","--bs":1,ease:"none",scrollTrigger:{trigger:"#dos",start:"top 108%",end:"top 50%",scrub:.6}});
   buildDossier(); buildDesk();
   document.fonts?.ready.then(()=>ScrollTrigger.refresh());
 }

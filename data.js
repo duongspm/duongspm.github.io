@@ -5,7 +5,7 @@ export default {
     bio:"Mình biến file thiết kế Figma, Adobe XD, Illustrator và Photoshop thành trang web chuẩn từng pixel, mượt và responsive — bằng HTML5, CSS3/SCSS và Vanilla JS. Làm việc hằng ngày với VS Code.",
     stamp:["FRONTEND","PIXEL-PERFECT","MOTION"],
     stats:[{n:"5+",l:"Năm kinh nghiệm"},{n:"60+",l:"Trang đã dựng"},{n:"30+",l:"Khách hàng"}],
-    avatar:"",tools:["VS Code","Figma","Adobe XD","Ai","Photoshop"],
+    avatar:"https://duongspm.github.io/avt.png",tools:["VS Code","Figma","Adobe XD","Ai","Photoshop"],
     cardBack:["Pixel-perfect slicing","Vanilla JS & GSAP","Responsive mọi màn hình","Giao hàng đúng hẹn"],
     email:"hello@example.com",phone:"0900 000 000",zalo:"zalo.me/0900000000",
     socials:["Website|#","GitHub|https://github.com/","Behance|https://www.behance.net/","LinkedIn|https://www.linkedin.com/"],footerNote:"Frontend Developer & Motion"},
