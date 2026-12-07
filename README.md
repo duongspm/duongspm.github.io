@@ -12,7 +12,7 @@ match /portfolio/{doc} { allow read: if true; allow write: if request.auth != nu
 ```
 ## Analytics (anonymous, cookie-free)
 Two layers, both free:
-1. **Vercel Web Analytics** (countries, browsers, pages, referrers): enable it once in the Vercel dashboard (Project → Analytics → Enable). The site loads `/_vercel/insights/script.js` automatically on a real host.
+1. **Vercel Web Analytics** (countries, browsers, pages, referrers): only when the site is hosted on Vercel. Enable it once in the Vercel dashboard (Project → Analytics → Enable); the site loads `/_vercel/insights/script.js` automatically on `*.vercel.app` (for a custom domain tick Admin → Hiệu ứng → "Nạp Vercel Analytics"). On GitHub Pages this layer is skipped; the built-in counters below still work.
 2. **Built-in counters** (where visitors came from, which sections they reached, which projects they open, Live Demo / Repo clicks, contact actions): stored in Firestore and shown in **Admin → Thống kê**.
    - `stats/{YYYY-MM-DD}` holds one document per day; `projectViews/{projectId}` holds all-time numbers per project (views, demo, repo, source, device). No IP, no cookie, no user id; "unique" is a local flag meaning "this browser was already counted today". Days roll over at midnight UTC+7.
    - Not counted: Do Not Track / Global Privacy Control, bots (`navigator.webdriver`), the admin preview, localhost (when Firebase is configured), and any browser that opened the admin (toggle it in Thống kê) or used the footer link "Tắt theo dõi trên thiết bị này". Switch everything off with Admin → data `settings.analytics = false`.
@@ -69,3 +69,11 @@ match /uploads/{f} { allow read: if true; allow write: if request.auth != null &
 3. Icons: `favicon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `manifest.webmanifest`. `404.html` is served automatically by Vercel.
 4. `vercel.json` adds security headers (nosniff, referrer policy, frame same-origin), long cache for `/vendor`, and `noindex` for `/admin`. `robots.txt` also disallows `/admin`.
 5. After deploying, test the share preview at the Facebook Sharing Debugger and Google's Rich Results Test (Person markup).
+
+## Hosting on GitHub Pages (https://duongspm.github.io/)
+- The site is plain static files, so it runs as-is. `canonical`, Open Graph and `sitemap.xml`/`robots.txt` already point to `https://duongspm.github.io/`.
+- Add **duongspm.github.io** in Firebase Console → Authentication → Settings → Authorized domains, otherwise admin sign-in is refused.
+- GitHub Pages ignores `vercel.json`: no custom headers (security headers, `X-Robots-Tag`) and no `cleanUrls`. Use `/admin.html` (not `/admin`). `admin.html` already carries `<meta name="robots" content="noindex">` and `robots.txt` disallows it.
+- `404.html` is served automatically by GitHub Pages.
+- Vercel Web Analytics is not available there; use the built-in counters (Admin → Thống kê), or move to Vercel later.
+- Firestore rules and the analytics counters work the same on GitHub Pages.

@@ -20,7 +20,7 @@ export const dayKey=(t=Date.now())=>new Date(t+TZ_HOURS*36e5).toISOString().slic
 const isDev=/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
 const flag=k=>{try{return localStorage.getItem(k)}catch{return null}}, put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const dnt=()=>navigator.doNotTrack==="1"||window.doNotTrack==="1"||navigator.globalPrivacyControl===true;
-let cfg={on:false,remote:false,preview:false,enabled:true,getWriter:()=>null}, buf={d:{},p:{}}, timer=0, started=false, src="direct", dev="desktop";
+let cfg={on:false,remote:false,preview:false,enabled:true,vercel:false,getWriter:()=>null}, buf={d:{},p:{}}, timer=0, started=false, src="direct", dev="desktop";
 
 function allowed(){
   if(cfg.preview||cfg.enabled===false) return false;
@@ -93,8 +93,8 @@ export function startSession(){
   SECS.forEach(id=>{ const el=document.getElementById(id); if(el) io.observe(el) });
   /* contact clicks (mailto / tel / Zalo) */
   document.addEventListener("click",e=>{ const a=e.target.closest('a[href^="mailto:"],a[href^="tel:"],a[href*="zalo.me"]'); if(a) stat("act_contact") },true);
-  /* Vercel Web Analytics (countries, browsers, pages): only on a real host, enable it in the Vercel dashboard */
-  if(!isDev&&!document.querySelector('script[src*="_vercel/insights"]')){
+  /* Vercel Web Analytics (countries, browsers, pages): only when the site is hosted on Vercel (*.vercel.app, or settings.vercelAnalytics for a custom domain) */
+  if(cfg.vercel&&!isDev&&!document.querySelector('script[src*="_vercel/insights"]')){
     window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
     const s=document.createElement("script"); s.defer=true; s.src="/_vercel/insights/script.js"; document.head.append(s);
   }

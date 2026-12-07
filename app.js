@@ -318,7 +318,7 @@ addEventListener("keydown",e=>{if(e.ctrlKey&&e.shiftKey&&e.key==="E") location.h
 
 renderAll();
 { const live=!!cfg.apiKey, skip=PREVIEW||D.settings?.boot===false;
-  configure({preview:PREVIEW,enabled:D.settings?.analytics!==false,remote:!!cfg.apiKey,getWriter:()=>fb?.writer||null});
+  configure({preview:PREVIEW,enabled:D.settings?.analytics!==false,remote:!!cfg.apiKey,vercel:/\.vercel\.app$/i.test(location.hostname)||D.settings?.vercelAnalytics===true,getWriter:()=>fb?.writer||null});
   (skip?Promise.resolve():boot({live})).then(()=>{ startSession(); buildTabs(); if(!PREVIEW){ initChrome({live}); initNav(); } initMotion({smooth:!PREVIEW,animate:!PREVIEW}); }); } $("#modal").addEventListener("close",startScroll);
 $("#modal").addEventListener("click",e=>{if(e.target===$("#modal")) $("#modal").close()});
 document.addEventListener("keydown",e=>{ if(!$("#modal").open) return; if(e.key==="ArrowRight") caseStudy(S.mp+1,1); if(e.key==="ArrowLeft") caseStudy(S.mp-1,-1) });

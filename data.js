@@ -24,7 +24,7 @@ export default {
     polas:[{cap:"06:10 — quán cà phê quen",img:""},{cap:"bản in thử thứ 7",img:""},{cap:"bàn số 4",img:""}]},
   footer:{tagline:"Frontend Developer & UI Slicer — Việt Nam",copy:"© DƯƠNGG CODER",vol:"THE CREATIVE FILES — VOL.01",credit:"Vercel + Firebase · thống kê ẩn danh, không cookie"},
   seo:{title:"",description:"",url:"",image:""},
-  settings:{featuredMode:"views",boot:true,analytics:true},
+  settings:{featuredMode:"views",boot:true,analytics:true,vercelAnalytics:false},
   projects:[
     {id:"lac-viet",client:"Lạc Việt Heritage Tea",role:"Dựng giao diện & motion",featured:true,title:"Lạc Việt",year:"2025",category:"WEBSITE VĂN HOÁ",tagline:"Quà tặng trà mang hoa văn trống đồng",summary:"Website giới thiệu thương hiệu với cuộn mượt và chuyển cảnh theo từng khu vực.",source:"Figma",tags:["HTML","SCSS","GSAP"],demo:"https://example.vercel.app",repo:"#",metric:"Tải dưới 1,2s",img:""},
     {id:"may-coffee",featured:true,title:"Mây Coffee",year:"2024",category:"LANDING PAGE",tagline:"Một ly cà phê trên mây",summary:"Landing page quán cà phê, menu lọc theo loại đồ uống.",source:"Adobe XD",tags:["HTML","CSS","JS"],demo:"https://example.vercel.app",repo:"#",metric:"Mobile 98/100",img:""},
