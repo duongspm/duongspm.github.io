@@ -3,6 +3,7 @@ import cfg from "./firebase-config.js";
 import {initMotion,rebuild,hooks,stopScroll,startScroll} from "./motion.js";
 import {buildTabs,initChrome,boot} from "./coder.js";
 import {initNav} from "./nav.js";
+import {initMascot,react,showMascot,hideMascot,mascotOff,isVisible} from "./mascot.js";
 import {configure,startSession,stat,statProject,projectAttrs,trackingOn,optedOut,setOptOut} from "./analytics.js";
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -67,6 +68,7 @@ function head(){
   $("#fMail").textContent=p.email; $("#fMail").href="mailto:"+p.email; $("#fPhone").textContent=p.phone; $("#fPhone").href="tel:"+String(p.phone).replace(/\s/g,"");
   $("#fZalo").textContent=p.zalo; $("#fZalo").href="https://"+String(p.zalo).replace(/^https?:\/\//,"");
   $("#fSocial").innerHTML=p.socials.map(soc).map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.l)}</a>`).join("");
+  const mm=$("#fMas"); if(mm) mm.textContent=mascotOff()?"Hiện mascot":"Ẩn mascot";
   const oo=$("#fOpt"); if(oo) oo.textContent=optedOut()?"Đang tắt theo dõi · bật lại":"Tắt theo dõi trên thiết bị này";
   $("#fCopy").textContent=f.copy||""; $("#fVol").textContent=f.vol||""; $("#fCredit").textContent=f.credit||"";
   applySEO();
@@ -257,7 +259,7 @@ function contact(){
 
 /* ---------- Events (delegated, bound once) ---------- */
 document.addEventListener("click",async e=>{
-  const lv=e.target.closest("a[data-view]"); if(lv){ countView(lv.dataset.view); statProject(vk(lv.dataset.view),{demo:1}); stat("act_demo") }
+  const lv=e.target.closest("a[data-view]"); if(lv){ countView(lv.dataset.view); statProject(vk(lv.dataset.view),{demo:1}); stat("act_demo"); react("stars","Mở demo thôi!") }
   const rl=e.target.closest("a[data-repo]"); if(rl){ statProject(vk(rl.dataset.repo),{repo:1}); stat("act_repo") }
   const t=e.target.closest("button,.fld"); if(!t) return;
   if(t.matches(".stab")) openBook(+t.dataset.t);
@@ -276,16 +278,17 @@ document.addEventListener("click",async e=>{
   else if(t.id==="next"){S.mi=Math.min(months().length-1,S.mi+1);S.sel=null;calendar()}
   else if(t.dataset.m!==undefined){S.mi=+t.dataset.m;S.sel=null;calendar()}
   else if(t.matches(".st")){S.si=+t.dataset.s;services()}
+  else if(t.id==="fMas"){ mascotOff()?showMascot():hideMascot() }
   else if(t.id==="fOpt"){ setOptOut(!optedOut()); t.textContent=optedOut()?"Đang tắt theo dõi · bật lại":"Tắt theo dõi trên thiết bị này" }
-  else if(t.id==="mailbox"){S.mail=!S.mail; if(S.mail) stat("act_mailbox");$("#mailbox").setAttribute("aria-expanded",S.mail);$("#mbwrap").classList.toggle("open",S.mail)}
-  else if(t.dataset.v&&t.closest(".ln")){stat("act_copy"); try{await navigator.clipboard.writeText(t.dataset.v);t.textContent="✓"}catch{}}
+  else if(t.id==="mailbox"){S.mail=!S.mail; if(S.mail){ stat("act_mailbox"); react("heart","Cảm ơn bạn đã ghé hộp thư!") }$("#mailbox").setAttribute("aria-expanded",S.mail);$("#mbwrap").classList.toggle("open",S.mail)}
+  else if(t.dataset.v&&t.closest(".ln")){stat("act_copy"); react("laugh","Chép xong rồi nhé!"); try{await navigator.clipboard.writeText(t.dataset.v);t.textContent="✓"}catch{}}
 });
 /* ---------- Lanyard badge: two coupled pendulums (strap + card), drag, release, flip ---------- */
 const rig=$("#rig"), hold=$("#hold"), card=$("#idcard"), anchor=$(".hr");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const P={a:0,v:0,b:0,w:0,pv:0,t:0,drag:false,moved:false,lt:0,sx:0,sy:0};
 let last=performance.now(); P.v=reduce?0:.7;
-const flip=()=>{const f=card.classList.toggle("flip"); P.v+=(f?1:-1)*(reduce?0:.9)};
+const flip=()=>{const f=card.classList.toggle("flip"); react("sparkle","Thẻ xịn chưa?"); P.v+=(f?1:-1)*(reduce?0:.9)};
 (function step(now){
   const dt=Math.min(.033,(now-last)/1000)||.016; last=now; P.t+=dt;
   if(!P.drag){const wind=reduce?0:.18*(.9*Math.sin(P.t*.8)+.5*Math.sin(P.t*1.9+1));
@@ -301,7 +304,7 @@ hold.addEventListener("pointermove",e=>{if(!P.drag) return;
   const r=anchor.getBoundingClientRect(), dx=e.clientX-(r.left+r.width/2), dy=Math.max(60,e.clientY-r.top);
   const na=Math.max(-.8,Math.min(.8,Math.atan2(dx,dy))), now=performance.now(), dt=Math.max(.008,(now-P.lt)/1000);
   P.pv=P.v; P.v=Math.max(-8,Math.min(8,(na-P.a)/dt)); P.a=na; P.lt=now});
-const release=e=>{if(!P.drag) return; P.drag=false; hold.classList.remove("drag"); if(!P.moved) flip()};
+const release=e=>{if(!P.drag) return; P.drag=false; hold.classList.remove("drag"); if(!P.moved) flip(); else if(Math.abs(P.v)>3.2||Math.abs(P.a)>.52) react("dizzy","Chóng mặt quá…")};
 hold.addEventListener("pointerup",release); hold.addEventListener("pointercancel",()=>{P.drag=false;hold.classList.remove("drag")});
 card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()} if(e.key==="ArrowLeft") P.v-=1.2; if(e.key==="ArrowRight") P.v+=1.2});
 addEventListener("scroll",()=>{const h=document.documentElement; $("#progress").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
@@ -326,9 +329,11 @@ addEventListener("keydown",e=>{if(e.ctrlKey&&e.shiftKey&&e.key==="E") location.h
 renderAll();
 { const live=!!cfg.apiKey, skip=PREVIEW||D.settings?.boot===false;
   configure({preview:PREVIEW,enabled:D.settings?.analytics!==false,remote:!!cfg.apiKey,vercel:/\.vercel\.app$/i.test(location.hostname)||D.settings?.vercelAnalytics===true,getWriter:()=>fb?.writer||null});
-  (skip?Promise.resolve():boot({live})).then(()=>{ startSession(); buildTabs(); if(!PREVIEW){ initChrome({live}); initNav(); } initMotion({smooth:!PREVIEW,animate:!PREVIEW}); }); } $("#modal").addEventListener("close",startScroll);
+  (skip?Promise.resolve():boot({live})).then(()=>{ startSession(); buildTabs(); initMascot({side:D.settings?.mascotSide||"right",enabled:true}); if(!PREVIEW){ initChrome({live}); initNav(); } initMotion({smooth:!PREVIEW,animate:!PREVIEW}); }); } $("#modal").addEventListener("close",()=>{ startScroll(); react("smile","Dự án đẹp đúng không?") });
 $("#modal").addEventListener("click",e=>{if(e.target===$("#modal")) $("#modal").close()});
 document.addEventListener("keydown",e=>{ if(!$("#modal").open) return; if(e.key==="ArrowRight") caseStudy(S.mp+1,1); if(e.key==="ArrowLeft") caseStudy(S.mp-1,-1) });
 let swx=null; $("#gL").addEventListener("pointerdown",e=>{swx=e.clientX});
 $("#gL").addEventListener("pointerup",e=>{if(swx==null) return; const d=e.clientX-swx; swx=null; if(Math.abs(d)>50){S.gi+=d<0?1:-1;gallery()}});
 if(!PREVIEW) initFirebase().catch(()=>{});
+
+document.addEventListener("mascot:visibility",e=>{ const m=$("#fMas"); if(m) m.textContent=e.detail.visible?"Ẩn mascot":"Hiện mascot" });

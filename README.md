@@ -87,3 +87,9 @@ All fonts are self-hosted in `fonts/` (no Google Fonts request): Bricolage Grote
 ## Scroll behaviour notes
 - The dossier is not pinned: it opens when it scrolls into view and closes when you scroll back above it. Tabs turn the pages one by one (several tabs away = several pages).
 - The process board slides sideways (pinned) only on wide, tall screens with a mouse; on phones and tablets it is a normal vertical layout, touch scrolls the page, and the notes are dragged with a mouse/pen only.
+
+## Mascot
+- Assets: `assets/mascot/directions.webp` (gaze: rows up/mid/down x columns left/mid/right) and `assets/mascot/reactions.webp` (smile, heart, sparkle, surprise, star-eyes, blush, sleep, dizzy, laugh). Both are 3x3 sprite sheets with cells of 512x342 px (transparent background). Replace them with the same layout to change the character.
+- The mascot sits on the status bar at the bottom of the page, looks at your cursor/finger, and pokes with a click. It also reacts to the site: heart when the mailbox opens, laugh when a contact is copied, smile after closing a case study, star-eyes on Live Demo, sparkle when the ID card flips, dizzy when you swing the card hard, blush at the footer, and it falls asleep after 35 s of inactivity.
+- Settings: Admin → Hồ sơ & thẻ → Hiệu ứng (show/hide, left/right corner). Visitors can hide it with the × on the mascot or the footer link "Ẩn mascot" (remembered in the browser).
+- Tuning lives at the top of `mascot.js` (`CFG`: dead zone, gaze threshold, idle time, bubble time). If the gaze looks mirrored, swap `COL.left` and `COL.right`.
